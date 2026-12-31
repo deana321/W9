@@ -14,9 +14,10 @@ Life Atelier 是一台「只屬於一位主人」的粉紫色復古小電腦：�
 
 部署完成後，任何人都可以透過網址開啟：
 
-**https://life-atelier.<你的 Cloudflare 子網域>.workers.dev**
+**https://life-atelier.sphenoid-machine.workers.dev**
 
 > 公開桌面可以直接瀏覽；「My Diary」與 `/desk` 私人桌面需要主人帳密，不對外開放。
+> 目前線上展示站使用 Cloudflare 暫存帳號部署；登入、書櫃、日曆等功能已可使用，照片上傳（R2）需將帳號認領後建立 bucket 並重新部署。
 
 ---
 

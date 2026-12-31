@@ -208,6 +208,7 @@ export default {
       return json({ files: rows.results });
     }
     if (path === "/api/files" && req.method === "POST") {
+      if (!env.FILES) return json({ error: "檔案儲存（R2）尚未啟用" }, 503);
       const form = await req.formData().catch(() => null);
       const file = form?.get("file");
       const kind = String(form?.get("kind") ?? "photo");
@@ -223,6 +224,7 @@ export default {
     }
     const fileMatch = path.match(/^\/api\/files\/([A-Za-z0-9_-]+)$/);
     if (fileMatch && req.method === "GET") {
+      if (!env.FILES) return json({ error: "檔案儲存（R2）尚未啟用" }, 503);
       const row = await env.DB.prepare("SELECT r2_key, mime FROM files WHERE id=?").bind(fileMatch[1]).first<{ r2_key: string; mime: string }>();
       if (!row) return json({ error: "找不到檔案" }, 404);
       const obj = await env.FILES.get(row.r2_key);

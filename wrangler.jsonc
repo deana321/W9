@@ -13,7 +13,7 @@
     {
       "binding": "DB",
       "database_name": "life-atelier-db",
-      "database_id": "REPLACE_WITH_D1_ID",
+      "database_id": "a44fa4c7-0bdf-4fa4-a2ff-a707e82d806d",
       "migrations_dir": "migrations"
     }
   ],

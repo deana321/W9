@@ -2,7 +2,7 @@
 
 export interface Env {
   DB: D1Database;
-  FILES: R2Bucket;
+  FILES?: R2Bucket;
   SESSION_SECRET: string;
   ADMIN_SETUP_TOKEN: string;
   APP_NAME?: string;
@@ -45,11 +45,11 @@ export async function hashPassword(password: string): Promise<string> {
   const salt = crypto.getRandomValues(new Uint8Array(16));
   const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
   const bits = await crypto.subtle.deriveBits(
-    { name: "PBKDF2", hash: "SHA-256", salt: salt as BufferSource, iterations: 120000 },
+    { name: "PBKDF2", hash: "SHA-256", salt: salt as BufferSource, iterations: 100000 },
     key,
     256,
   );
-  return `pbkdf2$120000$${b64encode(salt.buffer as ArrayBuffer)}$${b64encode(bits)}`;
+  return `pbkdf2$100000$${b64encode(salt.buffer as ArrayBuffer)}$${b64encode(bits)}`;
 }
 
 export async function verifyPassword(password: string, stored: string): Promise<boolean> {
